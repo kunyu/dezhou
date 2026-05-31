@@ -1,0 +1,15 @@
+<view class="container">
+  <view class="auth-box">
+    <view class="title">手机号授权</view>
+    <view class="desc">请授权手机号以完成注册</view>
+    <button 
+      class="auth-btn" 
+      type="primary"
+      open-type="getPhoneNumber" 
+      bindgetphonenumber="getPhoneNumber"
+      loading="{{loading}}"
+    >
+      授权手机号
+    </button>
+  </view>
+</view> 

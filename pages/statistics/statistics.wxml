@@ -1,0 +1,34 @@
+<view class="container">
+  <!-- 筛选区域 -->
+  <view class="filter-section">
+    <view class="filter-item">
+      <text class="filter-label">时间范围</text>
+      <picker mode="date" value="{{startDate}}" end="{{endDate}}" bindchange="onStartDateChange">
+        <view class="picker-value">{{startDate || '开始日期'}}</view>
+      </picker>
+      <text class="separator">至</text>
+      <picker mode="date" value="{{endDate}}" start="{{startDate}}" bindchange="onEndDateChange">
+        <view class="picker-value">{{endDate || '结束日期'}}</view>
+      </picker>
+    </view>
+    <view class="filter-item">
+      <text class="filter-label">选择玩家</text>
+      <picker bindchange="onPlayerChange" value="{{selectedPlayers[0]}}" range="{{players}}" range-key="name">
+        <view class="picker-value">{{selectedPlayersText}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 收益图表 -->
+  <view class="chart-section">
+    <canvas 
+      type="2d" 
+      id="profitChart" 
+      class="canvas" 
+      style="width: 100%; height: 300px;"
+      bindtouchstart="onChartTouch"
+      bindtouchmove="onChartTouch"
+      bindtouchend="onChartTouchEnd"
+    ></canvas>
+  </view>
+</view> 

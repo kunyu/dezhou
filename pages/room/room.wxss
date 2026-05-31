@@ -1,0 +1,532 @@
+.top-section {
+  display: flex;
+  padding: 20rpx;
+  background: #fff;
+  margin-bottom: 20rpx;
+}
+
+.room-banner {
+  width: 300rpx;
+  overflow: hidden;
+  margin-right: 30rpx;
+}
+
+.banner-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12rpx;
+}
+
+.room-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 320rpx;
+  padding: 20rpx 30rpx;
+  background: #fff;
+}
+
+.chip-info {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+}
+
+.label {
+  font-size: 28rpx;
+  color: #4171ff;
+  text-align: center;
+  margin-bottom: 10rpx;
+}
+
+.edit-hint {
+  color: #999;
+}
+
+.amount-input-box {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.amount-input {
+  width: calc(100% - 20rpx) !important;
+  height: 88rpx;
+  background: #f5f5f5;
+  border-radius: 44rpx;
+  font-size: 36rpx;
+  padding: 0;
+  box-sizing: border-box;
+  text-align: center;
+  margin: 0 10rpx;
+}
+
+.tip-text {
+  font-size: 24rpx;
+  color: #999;
+  line-height: 1.5;
+}
+
+.add-btn {
+  width: calc(100% - 20rpx) !important;
+  height: 88rpx;
+  background: #4171ff;
+  color: #fff;
+  text-align: center;
+  border-radius: 44rpx;
+  font-size: 26rpx;
+  margin: 0 10rpx !important;
+  padding: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.player-table {
+  background: #fff;
+  padding: 20rpx;
+}
+
+.table-header {
+  display: flex;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #eee;
+  font-size: 28rpx;
+  color: #666;
+}
+
+.player-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #eee;
+}
+
+.player-item:last-child {
+  border-bottom: none;
+}
+
+.player-name {
+  font-size: 30rpx;
+}
+
+.player-amount {
+  font-size: 30rpx;
+  font-weight: bold;
+}
+
+.profit {
+  color: #ff4d4f;
+  font-size: 24rpx;
+}
+
+.loss {
+  color: #07c160;
+  font-size: 24rpx;
+}
+
+.action-buttons {
+  position: fixed;
+  bottom: 40rpx;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  padding: 0 40rpx;
+}
+
+.action-buttons .btn {
+  width: 45%;
+}
+
+/* 弹窗样式继承自index.wxss，这里只添加特殊样式 */
+.amount-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.amount-input {
+  width: 300rpx;
+}
+
+.amount-tip {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 20rpx;
+}
+
+.player-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.player-chips {
+  font-size: 24rpx;
+  color: #666;
+  margin-top: 4rpx;
+}
+
+.col-nickname {
+  flex: 2;
+  display: flex;
+  align-items: center;
+}
+
+.nickname-input {
+  border: none;
+  background: transparent;
+  font-size: 28rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+}
+
+.nickname-input:focus {
+  background: #f5f5f5;
+  padding: 4rpx 10rpx;
+  border-radius: 4rpx;
+}
+
+.col-chips {
+  flex: 3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 60rpx;
+}
+
+.minus, .plus {
+  width: 44rpx;
+  height: 44rpx;
+  line-height: 44rpx;
+  text-align: center;
+  background: #f5f5f5;
+  border-radius: 50%;
+  /* margin: 0 20rpx; */
+}
+
+.chips-value {
+  min-width: 60rpx;
+  text-align: center;
+}
+
+.col-amount {
+  flex: 2;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.col-amount .amount-input {
+  width: 120rpx;
+  height: 60rpx;
+  text-align: center;
+  background: #f5f5f5;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  padding: 0 10rpx;
+}
+
+.col-profit {
+  flex: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 60rpx;
+  font-size: 24rpx;
+  margin-left: -40rpx;
+}
+
+.col-profit text {
+  color: #ff4d4f;
+  /* background: #f5f5f5;
+  padding: 0 10rpx;
+  border-radius: 8rpx;
+  width: 120rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  font-size: 28rpx;
+  text-align: center; */
+} 
+
+.col-profit text.loss {
+  color: #07c160;
+}
+
+.statistics {
+  display: flex;
+  justify-content: space-between;
+  padding: 30rpx 20rpx;
+  background: #fff;
+  margin-top: 20rpx;
+}
+
+.stat-item {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+}
+
+.stat-item .label {
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+}
+
+.stat-item .value {
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+.status-text {
+  font-size: 28rpx;
+  font-weight: bold;
+  line-height: 1.6;
+  margin-top: 24rpx;
+}
+
+.stat-item .error {
+  color: #ff4d4f;
+}
+
+.bottom-buttons {
+  display: flex;
+  justify-content: space-between;
+  padding: 30rpx 20rpx;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+}
+
+.clear-btn {
+  flex: 1;
+  margin-right: 20rpx;
+  background: #fff;
+  color: #ff4d4f;
+  border: 1rpx solid #ff4d4f;
+}
+
+.contact-btn {
+  flex: 1;
+  margin-left: 20rpx;
+  background: #fff;
+  color: #4171ff;
+  border: 1rpx solid #4171ff;
+}
+
+.modal-body .input {
+  margin-bottom: 20rpx;
+}
+
+.modal-body .input:last-child {
+  margin-bottom: 0;
+}
+
+/* 修改弹窗相关样式 */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.modal-content {
+  position: relative;
+  width: 560rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  z-index: 1000;
+}
+
+.modal-header {
+  font-size: 32rpx;
+  font-weight: bold;
+  text-align: center;
+  padding: 40rpx 0;
+  border-bottom: 1rpx solid #eee;
+}
+
+.modal-body {
+  padding: 60rpx 40rpx;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  margin-bottom: 60rpx;
+}
+
+.nickname-input {
+  flex: 1;
+  height: 80rpx;
+  background: #f5f5f5;
+  border-radius: 40rpx;
+  padding: 0 30rpx;
+  font-size: 28rpx;
+}
+
+.reset-btn {
+  color: #4171ff;
+  font-size: 28rpx;
+  margin-left: 20rpx;
+  padding: 10rpx;
+}
+
+.chips-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chips-label {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.chips-adjuster {
+  display: flex;
+  align-items: center;
+}
+
+.adjuster-btn {
+  width: 60rpx;
+  height: 60rpx;
+  line-height: 56rpx;
+  text-align: center;
+  background: #f5f5f5;
+  border-radius: 50%;
+  color: #4171ff;
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.chips-input {
+  width: 100rpx;
+  text-align: center;
+  margin: 0 20rpx;
+  font-size: 32rpx;
+  background: transparent;
+}
+
+.modal-footer {
+  display: flex;
+  border-top: 1rpx solid #eee;
+}
+
+.modal-footer .btn {
+  flex: 1;
+  height: 100rpx;
+  line-height: 100rpx;
+  text-align: center;
+  font-size: 32rpx;
+}
+
+.cancel-btn {
+  color: #999;
+  background: #fff;
+  border-radius: 0 0 0 20rpx;
+}
+
+.confirm-btn {
+  color: #fff;
+  background: #4171ff;
+  border-radius: 0 0 20rpx 0;
+}
+
+.col-action {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.delete-btn {
+  font-size: 24rpx;
+  color: #ff4d4f;
+  padding: 4rpx 12rpx;
+  border: 1rpx solid #ff4d4f;
+  border-radius: 24rpx;
+  text-align: center;
+}
+
+.clear-all-data {
+  padding: 30rpx 20rpx 120rpx;
+  text-align: center;
+}
+
+.clear-tip {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.clear-all-data .clear-btn {
+  width: 100%;
+  height: 80rpx;
+  line-height: 80rpx;
+  background: #fff;
+  color: #ff4d4f;
+  border: 1rpx solid #ff4d4f;
+  border-radius: 8rpx;
+}
+
+/* 修改手数列的 chips-value 样式 */
+.col-chips .chips-value {
+  min-width: 60rpx;
+  text-align: center;
+  height: 60rpx;
+  line-height: 60rpx;
+}
+
+.contact-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8rpx 24rpx;
+  background: #4171ff;
+  color: #ffffff;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  border: none;
+}
+
+.contact-btn::after {
+  border: none;
+}
+
+.contact-btn .icon {
+  width: 36rpx;
+  height: 36rpx;
+  margin-right: 8rpx;
+}
+
+.contact-btn:active {
+  opacity: 0.8;
+} 

@@ -1,0 +1,54 @@
+<view class="container">
+  <!-- 房间列表 -->
+  <view class="room-list">
+    <view class="room-item" wx:for="{{rooms}}" wx:key="id" bindtap="enterRoom" data-id="{{item.id}}">
+      <view class="room-logo">
+        <image src="{{item.logo || '/images/default-logo.png'}}" mode="aspectFit"></image>
+      </view>
+      <view class="room-info">
+        <text class="room-name">{{item.name}}</text>
+        <text class="room-time">{{item.createTime}}</text>
+      </view>
+      <view class="room-amount">
+        <text class="amount-label">每手码量</text>
+        <text class="amount-value">{{item.chipAmount}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="bottom-buttons">
+    <view class="btn create-btn" bindtap="showCreateRoom">创建房间</view>
+  </view>
+
+  <!-- 创建房间弹窗 -->
+  <view class="modal" wx:if="{{showCreateModal}}">
+    <view class="modal-mask" bindtap="hideCreateRoom"></view>
+    <view class="modal-content">
+      <view class="modal-header">创建房间</view>
+      <view class="modal-body">
+        <view class="logo-upload" bindtap="chooseLogo">
+          <image class="logo-image" src="{{newRoom.logo || '/images/default-logo.png'}}" mode="aspectFit"></image>
+          <text class="upload-text">点击上传logo</text>
+        </view>
+        <input
+          class="nickname-input"
+          placeholder="请输入房间名称" 
+          value="{{newRoom.name}}"
+          bindinput="onInputRoomName"
+        />
+        <input
+          class="amount-input"
+          type="digit"
+          placeholder="请输入每手码量" 
+          value="{{newRoom.chipAmount}}"
+          bindinput="onInputChipAmount"
+        />
+      </view>
+      <view class="modal-footer">
+        <view class="btn cancel-btn" bindtap="hideCreateRoom">取消</view>
+        <view class="btn confirm-btn" bindtap="createRoom">确认</view>
+      </view>
+    </view>
+  </view>
+</view> 

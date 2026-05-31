@@ -1,0 +1,181 @@
+<view class="container">
+  <block wx:if="{{room}}">
+    <!-- 顶部区域 -->
+    <view class="top-section">
+      <!-- 左侧图片 -->
+      <view class="room-banner">
+        <image 
+          class="banner-image" 
+          src="/images/dp.jpeg" 
+          mode="aspectFill"
+        />
+      </view>
+      
+      <!-- 右侧房间信息 -->
+      <view class="room-info">
+        <view class="chip-info">
+          <text class="label">每手码量 <text class="edit-hint">(点击编辑)</text></text>
+          <view class="amount-input-box">
+            <input 
+              class="amount-input"
+              type="number"
+              value="{{room.chipAmount}}"
+              bindtap="editChipAmount"
+            />
+            <button class="btn add-btn" bindtap="showAddPlayer">新人上桌</button>
+          </view>
+          <text class="tip-text">点击昵称和码量可进行修改，牌局结束后输入每人剩余码量将自动计算盈亏。</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 玩家列表 -->
+    <view class="player-table">
+      <view class="table-header">
+        <text class="col-nickname">昵称</text>
+        <text class="col-chips">手数</text>
+        <text class="col-amount">码量</text>
+        <text class="col-profit">盈亏</text>
+        <text class="col-action">操作</text>
+      </view>
+      <view class="player-item" wx:for="{{room.players}}" wx:key="id">
+        <input 
+          class="col-nickname nickname-input"
+          value="{{item.name}}"
+          data-id="{{item.id}}"
+          bindblur="onNicknameBlur"
+        />
+        <view class="col-chips">
+          <text class="minus" bindtap="adjustChips" data-id="{{item.id}}" data-action="minus">-</text>
+          <text class="chips-value">{{item.chips}}</text>
+          <text class="plus" bindtap="adjustChips" data-id="{{item.id}}" data-action="plus">+</text>
+        </view>
+        <view class="col-amount">
+          <input 
+            class="amount-input"
+            type="digit"
+            value="{{item.currentAmount}}"
+            data-id="{{item.id}}"
+            bindinput="onAmountChange"
+            bindblur="onAmountBlur"
+          />
+        </view>
+        <view class="col-profit {{item.totalAmount >= 0 ? 'profit' : 'loss'}}">
+          <!-- <text class="{{item.totalAmount >= 0 ? '' : 'loss'}}"> -->
+          {{item.totalAmount >= 0 ? '+' : ''}}{{item.totalAmount}}
+          <!-- </text> -->
+        </view>
+        <view class="col-action">
+          <text class="delete-btn" bindtap="deletePlayer" data-id="{{item.id}}">清除</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部统计 -->
+    <view class="statistics">
+      <view class="stat-item">
+        <text class="label">总水上</text>
+        <text class="value">{{statistics.totalWin}}</text>
+      </view>
+      <view class="stat-item">
+        <text class="label">总水下</text>
+        <text class="value">{{statistics.totalLoss}}</text>
+      </view>
+      <view class="stat-item">
+        <text class="label">水上-水下</text>
+        <text class="value">{{statistics.difference}}</text>
+      </view>
+      <view class="stat-item">
+        <text class="label {{statistics.status === '账不平' ? 'error' : ''}}">
+          {{statistics.status}}
+        </text>
+      </view>
+    </view>
+
+    <!-- 清除所有数据按钮 -->
+    <view class="clear-all-data">
+      <text class="clear-tip">数据自动保存本地，重启微信或关闭小程序不会丢失</text>
+    </view>
+
+    <!-- 底部按钮 -->
+    <view class="bottom-buttons">
+      <button class="clear-btn" bindtap="clearData">清除数据</button>
+      <button 
+        class="contact-btn"
+        open-type="contact"
+        show-message-card="true"
+        send-message-title="房间问题咨询"
+        send-message-path="/pages/room/room?id={{room.id}}"
+        send-message-img="{{room.coverImage || ''}}"
+      >
+        <image class="icon" src="/images/customer-service.png" />
+        联系客服
+      </button>
+    </view>
+
+    <!-- 添加玩家弹窗 -->
+    <view class="modal" wx:if="{{showAddPlayerModal}}">
+      <view class="modal-mask" bindtap="hideAddPlayer"></view>
+      <view class="modal-content">
+        <view class="modal-header">新人上桌</view>
+        <view class="modal-body">
+          <view class="input-group">
+            <input 
+              class="nickname-input" 
+              placeholder="请输入昵称" 
+              value="{{newPlayerName}}"
+              bindinput="onInputPlayerName"
+            />
+            <text class="reset-btn" bindtap="resetPlayerName">重输</text>
+          </view>
+          <view class="chips-control">
+            <text class="chips-label">带入手数</text>
+            <view class="chips-adjuster">
+              <text class="adjuster-btn" bindtap="adjustNewPlayerChips" data-action="minus">-</text>
+              <input 
+                class="chips-input"
+                type="number"
+                value="{{playerChips || 1}}"
+                bindinput="onInputPlayerChips"
+              />
+              <text class="adjuster-btn" bindtap="adjustNewPlayerChips" data-action="plus">+</text>
+            </view>
+          </view>
+        </view>
+        <view class="modal-footer">
+          <view class="btn cancel-btn" bindtap="hideAddPlayer">取消</view>
+          <view class="btn confirm-btn" bindtap="addPlayer">确认</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 记录游戏结果弹窗 -->
+    <view class="modal" wx:if="{{showRecordModal}}">
+      <view class="modal-mask" bindtap="hideRecord"></view>
+      <view class="modal-content">
+        <view class="modal-header">记录游戏结果</view>
+        <view class="modal-body">
+          <view class="amount-item" wx:for="{{room.players}}" wx:key="id">
+            <view class="player-info">
+              <text>{{item.name}}</text>
+              <text class="chip-info">当前手数: {{item.chips}}</text>
+            </view>
+            <input 
+              class="input amount-input" 
+              type="digit"
+              placeholder="输入码量" 
+              value="{{playerAmounts[item.id]}}"
+              data-playerid="{{item.id}}"
+              bindinput="onInputAmount"
+            />
+          </view>
+          <view class="amount-tip">注：赢钱输入正数，输钱输入负数，总和需为0</view>
+        </view>
+        <view class="modal-footer">
+          <view class="btn cancel-btn" bindtap="hideRecord">取消</view>
+          <view class="btn confirm-btn" bindtap="saveRecord">确定</view>
+        </view>
+      </view>
+    </view>
+  </block>
+</view> 
